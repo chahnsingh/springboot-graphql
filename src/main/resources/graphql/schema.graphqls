@@ -1,0 +1,22 @@
+scalar JSON
+type Student {
+  id: ID!
+  name: String!
+  email: String!
+}
+type GenericResponse {
+  success: Boolean!
+  message: String
+  data: JSON
+}
+
+type Query {
+  getAllStudents: GenericResponse!
+  getStudentById(id: ID!): GenericResponse
+}
+
+type Mutation {
+  createStudent(name: String!, email: String!): GenericResponse
+  updateStudent(id: ID!, name: String, email: String): GenericResponse
+  deleteStudent(id: ID!): GenericResponse
+}

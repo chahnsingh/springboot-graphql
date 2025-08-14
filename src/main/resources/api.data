@@ -1,0 +1,33 @@
+================================
+# add new student record
+mutation {
+  createStudent(name: "Rahul", email: "rahul@example.com") {
+    id name email
+  }
+}
+================================
+# Read All
+query {
+  getAllStudents {
+    id name email
+  }
+}
+=================================
+# Read One Record Based on Id
+query {
+  getStudentById(id: 1) {
+    name email
+  }
+}
+===================================
+# Update Student Record Based on id
+mutation {
+  updateStudent(id: 1, name: "Rahul Sharma") {
+    id name email
+  }
+}
+=================================
+# Delete Student Record Based on Id
+mutation {
+  deleteStudent(id: 1)
+}
